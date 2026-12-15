@@ -2,11 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import BookCover from '../../components/BookCover.astro';
 import Connect from '../../components/Connect.astro';
+import TopPicks from '../../components/TopPicks.astro';
 import settings from '../../data/settings.json';
 import { getBooks } from '../../lib/content';
 const books = await getBooks();
 const reading = books.filter((b) => b.data.status === 'reading');
 const finished = books.filter((b) => b.data.status === 'finished');
+const picks = books.filter((b) => b.data.topPick);
 ---
 <Base title="Books" description={settings.booksIntro.text}>
   <section class="wrap head">
@@ -15,36 +17,35 @@ const finished = books.filter((b) => b.data.status === 'finished');
     <p class="page-lead">{settings.booksIntro.text}</p>
   </section>
 
-  <section class="wrap shelf">
-    {books.length === 0 && <p class="muted empty">My first book notes are on their way.</p>}
-    {finished.length > 0 && (
-      <>
-        <div class="shelf-head"><h2 class="shelf-title">Books I recommend</h2><span class="muted">{finished.length} books</span></div>
-        <div class="grid">
-          {finished.map((b) => (
-        <a href={`/books/${b.id}/`} class="book-card reveal">
-          <BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} />
-          <h3>{b.data.title}</h3>
-          {b.data.author && <span class="muted by">{b.data.author}</span>}
-          {b.data.readThisIf && <p class="if"><strong>Read this if</strong> {b.data.readThisIf}</p>}
-        </a>
-          ))}
-        </div>
-      </>
-    )}
-  </section>
+  <TopPicks books={picks} />
 
+  {books.length === 0 && <section class="wrap shelf"><p class="muted empty">My first books are on their way.</p></section>}
   {reading.length > 0 && (
-    <section class="current">
+    <section class="plain">
       <div class="wrap shelf">
-        <div class="shelf-head"><h2 class="shelf-title">Reading right now</h2><span class="muted">{reading.length} {reading.length === 1 ? 'book' : 'books'}</span></div>
+        <div class="shelf-head"><h2 class="shelf-title">Books I'm reading</h2><span class="muted">{reading.length} {reading.length === 1 ? 'book' : 'books'}</span></div>
         <div class="grid">
           {reading.map((b) => (
         <a href={`/books/${b.id}/`} class="book-card reveal">
           <BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} />
           <h3>{b.data.title}</h3>
           {b.data.author && <span class="muted by">{b.data.author}</span>}
-          {b.data.readThisIf && <p class="if"><strong>Read this if</strong> {b.data.readThisIf}</p>}
+        </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  {finished.length > 0 && (
+    <section class="current">
+      <div class="wrap shelf">
+        <div class="shelf-head"><h2 class="shelf-title">Finished</h2><span class="muted">{finished.length} {finished.length === 1 ? 'book' : 'books'}</span></div>
+        <div class="grid">
+          {finished.map((b) => (
+        <a href={`/books/${b.id}/`} class="book-card reveal">
+          <BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} />
+          <h3>{b.data.title}</h3>
+          {b.data.author && <span class="muted by">{b.data.author}</span>}
         </a>
           ))}
         </div>
@@ -57,6 +58,7 @@ const finished = books.filter((b) => b.data.status === 'finished');
 
 <style>
   .head { padding-top: 88px; padding-bottom: 56px; }
+  .plain { border-top: 1px solid var(--line); }
   .current { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .shelf-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 40px; }
   .shelf-head .shelf-title { margin: 0; }

@@ -4,6 +4,5 @@ author: "Mohajatak (মহাজাতক)"
 cover: /images/books/kaj-prem-desh.jpg
 color: grey
 order: 12
-status: finished
-featured: false
+status: reading
 ---

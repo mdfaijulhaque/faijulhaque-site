@@ -9,7 +9,8 @@ import { getWork, getBooks } from '../lib/content';
 const work = await getWork();
 const featuredWork = [...work.filter((w) => w.data.featured), ...work.filter((w) => !w.data.featured)].slice(0, 3);
 const books = await getBooks();
-const featuredBooks = [...books.filter((b) => b.data.featured), ...books.filter((b) => !b.data.featured)].slice(0, 4);
+const picks = books.filter((b) => b.data.topPick);
+const featuredBooks = (picks.length ? picks : books).slice(0, 4);
 const now = settings.now;
 ---
 <Base>
@@ -57,7 +58,7 @@ const now = settings.now;
     <section class="section soft">
       <div class="wrap">
         <div class="section-head reveal">
-          <h2>Books worth your time</h2>
+          <h2>{picks.length ? 'My top picks' : "What I'm reading"}</h2>
           <a href="/books/" class="more">All books →</a>
         </div>
         <div class="grid-4">

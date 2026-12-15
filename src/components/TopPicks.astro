@@ -1,0 +1,114 @@
+---
+// "My top picks": books marked as Top pick, shown one after another as a slideshow.
+import BookCover from './BookCover.astro';
+interface Props { books: any[]; }
+const { books } = Astro.props;
+---
+{books.length > 0 && (
+  <section class="picks" aria-roledescription="carousel" aria-label="My top picks">
+    <div class="wrap">
+      <div class="picks-head">
+        <div>
+          <span class="label">My top picks</span>
+          <h2>Books that stayed with me</h2>
+        </div>
+        {books.length > 1 && (
+          <div class="picks-nav">
+            <button type="button" class="picks-btn" data-dir="-1" aria-label="Previous book">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+            </button>
+            <span class="picks-count" aria-live="polite"><span class="picks-i">1</span> / {books.length}</span>
+            <button type="button" class="picks-btn" data-dir="1" aria-label="Next book">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+            </button>
+          </div>
+        )}
+      </div>
+      <div class="picks-track" tabindex="0">
+        {books.map((b, i) => (
+          <article class="pick" aria-roledescription="slide" aria-label={`${i + 1} of ${books.length}`}>
+            <a href={`/books/${b.id}/`} class="pick-cover"><BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} /></a>
+            <div class="pick-text">
+              <span class="pick-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3><a href={`/books/${b.id}/`}>{b.data.title}</a></h3>
+              {b.data.author && <p class="pick-by">by {b.data.author}</p>}
+              {b.data.readThisIf && <p class="pick-if"><strong>Read this if</strong> {b.data.readThisIf}</p>}
+              <a href={`/books/${b.id}/`} class="more">About this book →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      {books.length > 1 && (
+        <div class="picks-dots" role="tablist" aria-label="Choose a book">
+          {books.map((b, i) => <button type="button" class:list={['dot', { on: i === 0 }]} data-i={i} aria-label={`Show ${b.data.title}`}></button>)}
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<script is:inline>
+  document.querySelectorAll('.picks').forEach(function (root) {
+    var track = root.querySelector('.picks-track');
+    var slides = root.querySelectorAll('.pick');
+    var dots = root.querySelectorAll('.dot');
+    var count = root.querySelector('.picks-i');
+    if (slides.length < 2) return;
+    var i = 0, timer = null;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(n, smooth) {
+      i = (n + slides.length) % slides.length;
+      track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: smooth === false ? 'auto' : 'smooth' });
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+      if (count) count.textContent = i + 1;
+    }
+    function play() { if (!still) { stop(); timer = setInterval(function () { show(i + 1); }, 4500); } }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    root.querySelectorAll('.picks-btn').forEach(function (b) {
+      b.addEventListener('click', function () { show(i + Number(b.dataset.dir)); play(); });
+    });
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(Number(d.dataset.i)); play(); }); });
+    // Keep the counter right when someone swipes on a phone.
+    var t;
+    track.addEventListener('scroll', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        var n = Math.round(track.scrollLeft / track.clientWidth);
+        if (n !== i) { i = n; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); if (count) count.textContent = i + 1; }
+      }, 120);
+    });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', play);
+    root.addEventListener('focusin', stop);
+    track.addEventListener('touchstart', stop, { passive: true });
+    play();
+  });
+</script>
+
+<style>
+  .picks { background: var(--ink); color: #fff; padding: 80px 0; }
+  .picks-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; }
+  .picks-head h2 { margin-top: 10px; font-size: clamp(30px, 4vw, 42px); color: #fff; }
+  .picks-nav { display: flex; align-items: center; gap: 14px; }
+  .picks-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #3a3a3a; background: transparent; color: #fff; cursor: pointer; transition: background .2s, border-color .2s; }
+  .picks-btn:hover { background: var(--red); border-color: var(--red); }
+  .picks-count { font-size: 14px; color: #bdbdbd; min-width: 48px; text-align: center; }
+  .picks-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .picks-track::-webkit-scrollbar { display: none; }
+  .picks-track:focus-visible { outline: 3px solid var(--red); outline-offset: 6px; }
+  .pick { flex: 0 0 100%; scroll-snap-align: start; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center; }
+  .pick-cover { flex: 0 1 260px; min-width: 180px; display: block; }
+  .pick-text { flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .pick-num { font-family: var(--serif); font-size: 44px; color: var(--red); line-height: 1; }
+  .pick-text h3 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; }
+  .pick-text h3 a { color: #fff; text-decoration: none; }
+  .pick-text h3 a:hover { color: #ff6b7f; }
+  .pick-by { font-size: 17px; color: #bdbdbd; }
+  .pick-if { max-width: 540px; font-size: 18px; line-height: 1.6; color: #e6e6e6; }
+  .pick-if strong { color: #fff; }
+  .picks .more { color: #ff6b7f; }
+  .picks-dots { display: flex; gap: 8px; margin-top: 36px; }
+  .dot { width: 28px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: #3a3a3a; cursor: pointer; transition: background .3s, width .3s; }
+  .dot.on { width: 44px; background: var(--red); }
+  @media (max-width: 640px) { .picks { padding: 56px 0; } .pick-cover { flex-basis: 200px; margin: 0 auto; } .pick-text { flex-basis: 100%; } }
+</style>
