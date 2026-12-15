@@ -1,33 +1,32 @@
 ---
-title: "Uddesho Abroad: making study abroad possible for Bangladeshi students"
-summary: "A one-stop digital platform that helps Bangladeshi students find global scholarships and get through university applications, with a community around them."
+title: "Uddesho Abroad: helping Bangladeshi students study abroad"
+summary: "A platform I'm building to help Bangladeshi students find scholarships and get through university applications abroad."
 order: 1
 company: "Uddesho Abroad"
-role: "Founder & Lead Developer"
-result: "A one-stop home for scholarships, guidance and applications"
+role: "Founder"
+cover: /images/work/uddesho-abroad.jpg
+coverAlt: "The Uddesho Abroad logo"
 featured: true
 ---
 
-Every year, thousands of talented students in Bangladesh dream of studying abroad. Many of them give up early, not because they aren't good enough, but because the process feels confusing, expensive and lonely.
+I'm a student myself. When I started looking at universities and scholarships abroad, I found the information scattered, confusing and hard to trust. Many students around me felt the same, and some gave up before they even started.
 
-I started **[Uddesho Abroad](https://uddesho.com)** to change that.
+So I started building **[Uddesho Abroad](https://uddesho.com)**.
 
 ## What it is
 
-Uddesho Abroad is **a digital one-stop platform** for Bangladeshi students who want to study abroad. It brings together three things students usually have to find on their own:
+Uddesho Abroad is a platform for Bangladeshi students who want to study abroad. The idea is to bring three things into one place:
 
-- **Mentoring:** guidance from people who understand the path.
-- **Scholarships:** global scholarship opportunities in one place.
-- **Applications:** simpler, step-by-step pathways through university applications.
+- **Guidance:** clear help from people who understand the path.
+- **Scholarships:** opportunities around the world, easier to find.
+- **Applications:** simple, step-by-step help with university applications.
 
-## What I built
+## Where it is now
 
-As founder and lead developer, I designed and built the platform myself. That meant writing **resource guides** that explain each step in plain language, **streamlining application pathways** so students know exactly what to do next, and growing a **community of applicants** who help each other along the way.
+It's still early, and I'm learning as I build it. I work on it alongside my studies, one step at a time.
 
-## Why it matters to me
+## Why I'm doing it
 
-Global education shouldn't depend on who you know or how much you can pay for an agent. If one student finds a scholarship because of a guide we wrote, the whole project is worth it.
+Studying abroad shouldn't depend on who you know. If one student finds a scholarship or feels less lost because of Uddesho Abroad, that's worth it to me.
 
-> Good guidance can change where a life goes next.
-
-**Want to explore it?** Visit [uddesho.com](https://uddesho.com).
+**Take a look:** [uddesho.com](https://uddesho.com)

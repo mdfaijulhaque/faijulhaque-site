@@ -1,9 +1,9 @@
 {
   "name": "Faijul Haque",
   "monogram": "FH",
-  "role": "Founder, Uddesho Abroad",
-  "headline": "Empowering youth through technology, research and global education.",
-  "intro": "I'm Md. Faijul Haque, a technologist, researcher and youth innovator from Bangladesh. I founded Uddesho Abroad to help Bangladeshi students reach universities and scholarships around the world. Here I share my work, and what I learn along the way.",
+  "role": "HSC 2025 student",
+  "headline": "I'm a student building Uddesho Abroad.",
+  "intro": "I'm Md. Faijul Haque, an HSC 2025 student from Bangladesh. Alongside my studies, I'm building Uddesho Abroad to help Bangladeshi students find scholarships and apply to universities abroad. Here I share that work and the books I read.",
   "portrait": "",
   "portraitAlt": "",
   "intro_screen": {
@@ -13,12 +13,12 @@
   },
   "now": {
     "building": "Uddesho Abroad",
-    "workingOn": "Computer science, AI and clean energy",
+    "workingOn": "",
     "reading": ""
   },
   "workIntro": {
-    "title": "Things I've built, tried, broken and fixed.",
-    "text": "The work I'm building, and the honest story behind it: what I tried, what worked, and what I learned along the way."
+    "title": "What I'm building.",
+    "text": "Right now, that's Uddesho Abroad. Here is the honest story of how it's going."
   },
   "booksIntro": {
     "title": "Books worth your time.",
@@ -30,6 +30,6 @@
     "formAccessKey": "YOUR-WEB3FORMS-ACCESS-KEY",
     "thanks": "Thanks! Your message is on its way. I'll get back to you soon."
   },
-  "footerLine": "Founder of Uddesho Abroad. Empowering youth through technology, research and global education.",
+  "footerLine": "HSC 2025 student. Building Uddesho Abroad.",
   "extraSections": []
 }
