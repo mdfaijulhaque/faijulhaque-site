@@ -6,6 +6,11 @@
   "intro": "I lead [Your Company]. This is my corner of the internet: the work I'm doing, the books that shaped it, and the lessons in between. No social media, just this.",
   "portrait": "/images/samples/portrait.svg",
   "portraitAlt": "Portrait of Faijul Haque",
+  "intro_screen": {
+    "arabic": "السَّلَامُ عَلَيْكُمْ",
+    "greeting": "Assalamu Alaikum",
+    "meaning": "Peace be upon you"
+  },
   "now": {
     "building": "[Your Company]",
     "workingOn": "[What you're working on this month]",

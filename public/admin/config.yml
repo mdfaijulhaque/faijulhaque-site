@@ -1,9 +1,9 @@
 # Admin panel settings. Open https://faijulhaque.com/admin/ to write.
-# STEP 1 in README: replace YOUR-GITHUB-USERNAME below with your GitHub username.
+# Connected to github.com/mdfaijulhaque/faijulhaque-site
 
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/faijulhaque-site
+  repo: mdfaijulhaque/faijulhaque-site
   branch: main
   # Optional, for the "Sign in with GitHub" button (README, step 5).
   # base_url: https://YOUR-AUTH-WORKER.workers.dev
@@ -100,6 +100,13 @@ collections:
           - { name: intro, label: Intro (2 lines), widget: text }
           - { name: portrait, label: Portrait photo, widget: image }
           - { name: portraitAlt, label: Portrait description, widget: string }
+          - name: intro_screen
+            label: Intro screen (salam)
+            widget: object
+            fields:
+              - { name: arabic, label: Salam in Arabic, widget: string }
+              - { name: greeting, label: Salam in English letters, widget: string }
+              - { name: meaning, label: Meaning, widget: string }
           - name: now
             label: 'Right now strip'
             widget: object

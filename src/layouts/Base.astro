@@ -16,7 +16,7 @@ const nav = [
   ...extraSections().map((s) => ({ label: s.name, href: `/${s.slug}/` })),
 ];
 const isActive = (href: string) => path.startsWith(href);
-const letters = settings.name.split('');
+const intro = settings.intro_screen;
 ---
 <!doctype html>
 <html lang="en" class="no-js">
@@ -36,7 +36,7 @@ const letters = settings.name.split('');
   <link rel="alternate" type="application/rss+xml" title={settings.name} href="/feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <script is:inline>
     // Decide before the first paint whether the intro plays (once per visit).
     (function () {
@@ -51,14 +51,15 @@ const letters = settings.name.split('');
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Intro animation: plays on the first page of each visit. Click or press any key to skip. -->
+  <!-- Intro: salam, then the site. Plays once per visit; tap or press any key to skip. -->
   <div id="intro" aria-hidden="true">
-    <div class="intro-inner">
-      <span class="intro-mark">{settings.monogram}</span>
-      <span class="intro-name">{letters.map((ch, i) => <span style={`--i:${i}`}>{ch === ' ' ? ' ' : ch}</span>)}</span>
+    <div class="intro-stage intro-salam">
+      <span class="intro-ar" lang="ar" dir="rtl">{intro.arabic}</span>
+      <span class="intro-greet">{intro.greeting}</span>
       <span class="intro-line"></span>
-      <span class="intro-role">{settings.role}</span>
+      <span class="intro-mean">{intro.meaning}</span>
     </div>
+    <span class="intro-skip">Tap to skip</span>
   </div>
 
   <header class="site-header">
@@ -107,7 +108,7 @@ const letters = settings.name.split('');
         setTimeout(function () { d.classList.add('intro-done'); d.classList.remove('intro-leaving'); }, 700);
       }
       if (!d.classList.contains('intro-done')) {
-        setTimeout(finish, 2100);
+        setTimeout(finish, 2900);
         intro.addEventListener('click', finish);
         window.addEventListener('keydown', finish, { once: true });
       }
@@ -155,19 +156,18 @@ const letters = settings.name.split('');
   .foot-links a:hover { color: #ff6b7f; }
   .foot-bottom { padding-top: 20px; padding-bottom: 32px; border-top: 1px solid #2a2a2a; font-size: 13px; color: #9a9a9a; }
 
-  /* Intro */
-  #intro { position: fixed; inset: 0; z-index: 1000; background: var(--ink); color: #fff; display: grid; place-items: center; cursor: pointer; transition: transform .7s cubic-bezier(.77,0,.18,1); }
+  /* Intro: salam (about 3 seconds), then the site */
+  #intro { position: fixed; inset: 0; z-index: 1000; background: var(--ink); color: #fff; display: grid; place-items: center; cursor: pointer; transition: transform .8s cubic-bezier(.77,0,.18,1); }
   html.intro-leaving #intro { transform: translateY(-100%); }
   html.intro-done #intro { display: none; }
   html:not(.intro-done) body { overflow: hidden; }
-  .intro-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px; text-align: center; }
-  .intro-mark { width: 64px; height: 64px; display: grid; place-items: center; background: var(--red); font-family: var(--serif); font-weight: 600; font-size: 26px; border-radius: 4px; animation: markIn .6s var(--ease) both; }
-  .intro-name { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 7vw, 72px); letter-spacing: -0.01em; display: flex; flex-wrap: wrap; justify-content: center; }
-  .intro-name span { display: inline-block; opacity: 0; transform: translateY(24px); animation: letterIn .55s var(--ease) both; animation-delay: calc(.35s + var(--i) * 0.04s); }
-  .intro-line { width: 0; height: 2px; background: var(--red); animation: lineIn .7s var(--ease) 1s both; }
-  .intro-role { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #bdbdbd; opacity: 0; animation: fadeIn .6s ease 1.25s both; }
-  @keyframes markIn { from { opacity: 0; transform: scale(.6) rotate(-12deg); } to { opacity: 1; transform: none; } }
-  @keyframes letterIn { to { opacity: 1; transform: none; } }
+  .intro-stage { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px; text-align: center; max-width: 760px; }
+  .intro-ar { font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: clamp(48px, 9vw, 92px); line-height: 1.4; opacity: 0; animation: riseIn .9s var(--ease) .15s both; }
+  .intro-greet { font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 4vw, 38px); opacity: 0; animation: riseIn .7s var(--ease) .7s both; }
+  .intro-line { width: 0; height: 2px; background: var(--red); animation: lineIn .7s var(--ease) 1.05s both; }
+  .intro-mean { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #bdbdbd; opacity: 0; animation: fadeIn .6s ease 1.2s both; }
+  .intro-skip { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8a8a8a; opacity: 0; animation: fadeIn .6s ease 1.5s both; }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes lineIn { to { width: 120px; } }
   @keyframes fadeIn { to { opacity: 1; } }
 </style>

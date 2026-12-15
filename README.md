@@ -17,12 +17,8 @@
 3. **uploading an existing file** লিংকে ক্লিক করুন। এই ফোল্ডারের সব ফাইল আর ফোল্ডার টেনে এনে ছেড়ে দিন, তারপর **Commit changes** চাপুন।
    (`node_modules` আর `dist` ফোল্ডার থাকলে সেগুলো দেবেন না।)
 
-### ধাপ ২: অ্যাডমিন প্যানেলকে আপনার GitHub চেনান
-GitHub-এ `public/admin/config.yml` ফাইলটা খুলুন। পেন্সিল আইকন চেপে এই লাইনটা বদলান:
-```
-repo: YOUR-GITHUB-USERNAME/faijulhaque-site
-```
-`YOUR-GITHUB-USERNAME`-এর জায়গায় আপনার GitHub ইউজারনেম বসান, তারপর **Commit changes** চাপুন।
+### ধাপ ২: (করা হয়ে গেছে)
+অ্যাডমিন প্যানেল আগে থেকেই `mdfaijulhaque/faijulhaque-site`-এর সাথে যুক্ত করা আছে।
 
 ### ধাপ ৩: Cloudflare-এ সাইট চালু করুন (ফ্রি)
 1. [dash.cloudflare.com](https://dash.cloudflare.com)-এ ফ্রি অ্যাকাউন্ট খুলুন।
