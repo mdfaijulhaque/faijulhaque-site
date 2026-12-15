@@ -6,7 +6,9 @@ const d = entry.data;
 ---
 <a href={`${base}${entry.id}/`} class="work-card reveal">
   <div class="photo ratio-16x10">
-    <img src={d.cover ?? '/images/samples/workshop.svg'} alt={d.coverAlt ?? ''} loading="lazy" decoding="async" />
+    {d.cover
+      ? <img src={d.cover} alt={d.coverAlt ?? ''} loading="lazy" decoding="async" />
+      : <div class="blank"><span>{d.company ?? d.title}</span></div>}
   </div>
   <span class="label">{[d.company, formatDate(d.date, 'year')].filter(Boolean).join(' · ')}</span>
   <h3>{d.title}</h3>
@@ -20,4 +22,8 @@ const d = entry.data;
   .work-card h3 { font-size: 24px; line-height: 1.3; }
   .work-card:hover h3 { color: var(--red); }
   .work-card p { font-size: 16px; }
+  .blank { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 24px; background: var(--ink); color: #fff; position: relative; transition: background .3s; }
+  .blank::before { content: ''; position: absolute; left: 24px; top: 24px; width: 32px; height: 3px; background: var(--red); }
+  .blank span { font-family: var(--serif); font-size: 22px; line-height: 1.25; font-weight: 600; }
+  a:hover .blank { background: #1d1d1d; }
 </style>

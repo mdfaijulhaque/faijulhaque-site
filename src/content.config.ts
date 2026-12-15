@@ -8,7 +8,8 @@ const work = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    date: z.coerce.date(),
+    date: z.coerce.date().optional(),
+    order: z.number().default(100),
     company: z.string().optional(),
     role: z.string().optional(),
     result: z.string().optional(),

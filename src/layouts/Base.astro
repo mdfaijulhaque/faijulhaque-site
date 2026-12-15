@@ -7,7 +7,7 @@ interface Props { title?: string; description?: string; image?: string; }
 const { title, description, image } = Astro.props;
 const pageTitle = title ? `${title} · ${settings.name}` : `${settings.name} · ${settings.role}`;
 const desc = description ?? settings.headline;
-const ogImage = new URL(image ?? settings.portrait, Astro.site).href;
+const ogImage = new URL(image || settings.portrait || '/favicon.svg', Astro.site).href;
 const path = Astro.url.pathname;
 
 const nav = [

@@ -4,7 +4,9 @@ const live = (e: { data: { draft?: boolean } }) => import.meta.env.DEV || !e.dat
 const byDate = (a: { data: { date: Date } }, b: { data: { date: Date } }) => b.data.date.valueOf() - a.data.date.valueOf();
 
 export async function getWork() {
-  return (await getCollection('work', live)).sort(byDate);
+  return (await getCollection('work', live)).sort(
+    (a, b) => a.data.order - b.data.order || (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0),
+  );
 }
 
 export async function getBooks() {
@@ -16,7 +18,8 @@ export async function getPosts(section?: string) {
   return section ? all.filter((p) => p.data.section === section) : all;
 }
 
-export function formatDate(d: Date, style: 'month' | 'year' = 'month') {
+export function formatDate(d: Date | undefined, style: 'month' | 'year' = 'month') {
+  if (!d) return '';
   return style === 'year'
     ? String(d.getFullYear())
     : d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });

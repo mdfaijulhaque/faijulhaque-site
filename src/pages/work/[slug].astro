@@ -16,7 +16,7 @@ const d = entry.data;
   <article>
     <header class="story-head">
       <a href="/work/" class="back">← All work</a>
-      <div class="eyebrow"><span>{[d.company, formatDate(d.date)].filter(Boolean).join(' · ')}</span></div>
+      <div class="eyebrow"><span>{[d.company, formatDate(d.date, 'year')].filter(Boolean).join(' · ')}</span></div>
       <h1>{d.title}</h1>
       <p class="lead">{d.summary}</p>
       <dl>

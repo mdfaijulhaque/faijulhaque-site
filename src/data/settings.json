@@ -1,24 +1,24 @@
 {
   "name": "Faijul Haque",
   "monogram": "FH",
-  "role": "Founder & Entrepreneur",
-  "headline": "I build things, read a lot, and write down what I learn on the way.",
-  "intro": "I lead [Your Company]. This is my corner of the internet: the work I'm doing, the books that shaped it, and the lessons in between. No social media, just this.",
-  "portrait": "/images/samples/portrait.svg",
-  "portraitAlt": "Portrait of Faijul Haque",
+  "role": "Founder, Uddesho Abroad",
+  "headline": "Empowering youth through technology, research and global education.",
+  "intro": "I'm Md. Faijul Haque, a technologist, researcher and youth innovator from Bangladesh. I founded Uddesho Abroad to help Bangladeshi students reach universities and scholarships around the world. Here I share my work, and what I learn along the way.",
+  "portrait": "",
+  "portraitAlt": "",
   "intro_screen": {
     "arabic": "السَّلَامُ عَلَيْكُمْ",
     "greeting": "Assalamu Alaikum",
     "meaning": "Peace be upon you"
   },
   "now": {
-    "building": "[Your Company]",
-    "workingOn": "[What you're working on this month]",
-    "reading": "[The book you're reading now]"
+    "building": "Uddesho Abroad",
+    "workingOn": "Computer science, AI and clean energy",
+    "reading": ""
   },
   "workIntro": {
     "title": "Things I've built, tried, broken and fixed.",
-    "text": "Some worked. Some didn't. Every one of them taught me something, and that's what I write down here."
+    "text": "From a study-abroad platform to clean-energy research and youth campaigns. Some worked, some taught me more than I expected. Here's the honest story of each."
   },
   "booksIntro": {
     "title": "Books worth your time.",
@@ -30,6 +30,6 @@
     "formAccessKey": "YOUR-WEB3FORMS-ACCESS-KEY",
     "thanks": "Thanks! Your message is on its way. I'll get back to you soon."
   },
-  "footerLine": "Founder & Entrepreneur. Writing from Bangladesh.",
+  "footerLine": "Founder of Uddesho Abroad. Empowering youth through technology, research and global education.",
   "extraSections": []
 }

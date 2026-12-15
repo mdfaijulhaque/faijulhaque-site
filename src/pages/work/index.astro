@@ -17,7 +17,7 @@ const work = await getWork();
     {work.map((w) => (
       <article class="row reveal">
         <a href={`/work/${w.id}/`} class="row-photo" tabindex="-1" aria-hidden="true">
-          <div class="photo ratio-16x10"><img src={w.data.cover ?? '/images/samples/workshop.svg'} alt="" loading="lazy" decoding="async" /></div>
+          <div class="photo ratio-16x10">{w.data.cover ? <img src={w.data.cover} alt="" loading="lazy" decoding="async" /> : <div class="blank"><span>{w.data.company ?? w.data.title}</span></div>}</div>
         </a>
         <div class="row-text">
           <span class="label">{[w.data.company, formatDate(w.data.date, 'year')].filter(Boolean).join(' · ')}</span>
@@ -50,4 +50,7 @@ const work = await getWork();
   dl { margin: 4px 0; display: flex; flex-wrap: wrap; gap: 12px 40px; }
   dt { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
   dd { margin: 4px 0 0; font-size: 16px; }
+  .blank { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 28px; background: var(--ink); color: #fff; position: relative; }
+  .blank::before { content: ''; position: absolute; left: 28px; top: 28px; width: 36px; height: 3px; background: var(--red); }
+  .blank span { font-family: var(--serif); font-size: 26px; line-height: 1.25; font-weight: 600; }
 </style>

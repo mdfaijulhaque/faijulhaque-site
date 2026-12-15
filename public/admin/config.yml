@@ -30,11 +30,12 @@ collections:
     create: true
     slug: "{{slug}}"
     sortable_fields: [date, title]
-    summary: "{{title}} — {{date | date('MMM YYYY')}}"
+    summary: "{{title}}"
     fields:
       - { name: title, label: Title, widget: string, hint: "Short and clear, like a headline." }
       - { name: summary, label: Summary, widget: text, hint: "One or two lines. Shown on cards and in Google." }
-      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "DD MMM YYYY", format: "YYYY-MM-DD" }
+      - { name: date, label: Date (optional), widget: datetime, time_format: false, date_format: "DD MMM YYYY", format: "YYYY-MM-DD", required: false }
+      - { name: order, label: Position on the page, widget: number, value_type: int, default: 100, hint: "Smaller numbers appear first. 1 = top." }
       - { name: company, label: Company or event, widget: string, required: false }
       - { name: role, label: My role, widget: string, required: false }
       - { name: result, label: What changed, widget: string, required: false, hint: "One real outcome, with a number if you have one." }

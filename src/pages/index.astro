@@ -23,17 +23,19 @@ const now = settings.now;
         <a href="#connect" class="btn btn-line">Let's connect</a>
       </div>
     </div>
-    <div class="hero-photo">
-      <div class="photo ratio-4x5"><img src={settings.portrait} alt={settings.portraitAlt} fetchpriority="high" /></div>
-      <span class="hero-accent" aria-hidden="true"></span>
-    </div>
+    {settings.portrait && (
+      <div class="hero-photo">
+        <div class="photo ratio-4x5"><img src={settings.portrait} alt={settings.portraitAlt} fetchpriority="high" /></div>
+        <span class="hero-accent" aria-hidden="true"></span>
+      </div>
+    )}
   </section>
 
   <section class="now" aria-label="Right now">
     <div class="wrap now-grid">
-      <div><div class="now-k">Building</div><div class="now-v">{now.building}</div></div>
-      <div><div class="now-k">Working on</div><div class="now-v">{now.workingOn}</div></div>
-      <div><div class="now-k">Reading</div><div class="now-v">{now.reading}</div></div>
+      {now.building && <div><div class="now-k">Building</div><div class="now-v">{now.building}</div></div>}
+      {now.workingOn && <div><div class="now-k">Working on</div><div class="now-v">{now.workingOn}</div></div>}
+      {now.reading && <div><div class="now-k">Reading</div><div class="now-v">{now.reading}</div></div>}
     </div>
   </section>
 
@@ -76,8 +78,8 @@ const now = settings.now;
 <style>
   .hero { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; padding-top: 88px; padding-bottom: 88px; }
   .hero-text { flex: 999 1 520px; min-width: 0; }
-  .hero h1 { font-size: clamp(38px, 5.2vw, 64px); line-height: 1.08; letter-spacing: -0.015em; }
-  .hero-intro { margin-top: 26px; max-width: 540px; font-size: 19px; line-height: 1.65; color: var(--grey); }
+  .hero h1 { max-width: 920px; font-size: clamp(38px, 5.2vw, 64px); line-height: 1.08; letter-spacing: -0.015em; }
+  .hero-intro { margin-top: 26px; max-width: 640px; font-size: 19px; line-height: 1.65; color: var(--grey); }
   .hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
   .hero-photo { flex: 1 1 300px; max-width: 420px; position: relative; }
   .hero-accent { position: absolute; left: -12px; bottom: 32px; width: 24px; height: 96px; background: var(--red); }
