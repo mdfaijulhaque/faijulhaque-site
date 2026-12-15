@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BookCover from '../../components/BookCover.astro';
+import Connect from '../../components/Connect.astro';
+import { getBooks } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getBooks()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const hasNotes = (entry.body ?? '').trim().length > 0;
+---
+<Base title={d.title} description={`Read this if ${d.readThisIf}`}>
+  <section class="wrap book-head">
+    <div class="cover"><BookCover title={d.title} author={d.author} cover={d.cover} color={d.color} /></div>
+    <div class="info">
+      <a href="/books/" class="back">← All books</a>
+      <span class="label">{d.status === 'reading' ? 'Reading right now' : 'On my shelf'}</span>
+      <h1>{d.title}</h1>
+      <p class="muted by">by {d.author}</p>
+      <p class="if"><strong>Read this if</strong> {d.readThisIf}</p>
+    </div>
+  </section>
+  {hasNotes && <div class="wrap notes"><div class="prose"><Content /></div></div>}
+  <Connect />
+</Base>
+
+<style>
+  .book-head { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 64px; }
+  .cover { flex: 0 1 280px; min-width: 200px; }
+  .info { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .back { font-size: 15px; color: var(--grey); text-decoration: none; margin-bottom: 20px; }
+  .info h1 { font-size: clamp(34px, 4.6vw, 52px); }
+  .by { font-size: 17px; }
+  .if { margin-top: 12px; max-width: 560px; font-size: 20px; line-height: 1.6; color: var(--grey); }
+  .if strong { color: var(--ink); }
+  .notes { padding-bottom: 96px; border-top: 1px solid var(--line); padding-top: 56px; }
+</style>

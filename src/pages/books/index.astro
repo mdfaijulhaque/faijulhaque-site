@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookCover from '../../components/BookCover.astro';
+import Connect from '../../components/Connect.astro';
+import settings from '../../data/settings.json';
+import { getBooks } from '../../lib/content';
+const books = await getBooks();
+const reading = books.filter((b) => b.data.status === 'reading');
+const finished = books.filter((b) => b.data.status === 'finished');
+---
+<Base title="Books" description={settings.booksIntro.text}>
+  <section class="wrap head">
+    <div class="eyebrow"><span>Books</span></div>
+    <h1 class="page-title">{settings.booksIntro.title}</h1>
+    <p class="page-lead">{settings.booksIntro.text}</p>
+  </section>
+
+  {reading.map((b) => (
+    <section class="current">
+      <div class="wrap current-grid reveal">
+        <a href={`/books/${b.id}/`} class="current-cover"><BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} /></a>
+        <div class="current-text">
+          <span class="label">Reading right now</span>
+          <h2><a href={`/books/${b.id}/`}>{b.data.title}</a></h2>
+          <p class="muted">by {b.data.author}</p>
+          <p class="if"><strong>Read this if</strong> {b.data.readThisIf}</p>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap shelf">
+    {finished.length > 0 && <h2 class="shelf-title">On my shelf</h2>}
+    <div class="grid">
+      {finished.map((b) => (
+        <a href={`/books/${b.id}/`} class="book-card reveal">
+          <BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} />
+          <h3>{b.data.title}</h3>
+          <span class="muted by">{b.data.author}</span>
+          <p class="if"><strong>Read this if</strong> {b.data.readThisIf}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <Connect />
+</Base>
+
+<style>
+  .head { padding-top: 88px; padding-bottom: 56px; }
+  .current { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .current-grid { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+  .current-cover { flex: 0 1 240px; min-width: 180px; display: block; }
+  .current-text { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .current-text h2 { font-size: clamp(30px, 4vw, 40px); }
+  .current-text h2 a { text-decoration: none; }
+  .if { font-size: 16px; line-height: 1.55; color: var(--grey); }
+  .if strong { color: var(--ink); }
+  .current-text .if { font-size: 18px; max-width: 560px; }
+  .shelf { padding-top: 80px; padding-bottom: 96px; }
+  .shelf-title { font-size: 32px; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 52px 32px; }
+  .book-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
+  .book-card:hover { color: var(--ink); }
+  .book-card h3 { margin-top: 16px; font-size: 19px; }
+  .book-card:hover h3 { color: var(--red); }
+  .by { font-size: 14px; }
+  .book-card .if { margin-top: 6px; font-size: 15px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; } }
+</style>

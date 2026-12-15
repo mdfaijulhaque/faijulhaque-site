@@ -1,0 +1,141 @@
+# Admin panel settings. Open https://faijulhaque.com/admin/ to write.
+# STEP 1 in README: replace YOUR-GITHUB-USERNAME below with your GitHub username.
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/faijulhaque-site
+  branch: main
+  # Optional, for the "Sign in with GitHub" button (README, step 5).
+  # base_url: https://YOUR-AUTH-WORKER.workers.dev
+
+site_url: https://faijulhaque.com
+display_url: https://faijulhaque.com
+logo_url: /favicon.svg
+
+# Where uploaded photos are saved.
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------------- WORK ----------------
+  - name: work
+    label: Work
+    label_singular: Work story
+    description: Your companies, projects, events and talks. Each story gets its own page.
+    folder: src/content/work
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} — {{date | date('MMM YYYY')}}"
+    fields:
+      - { name: title, label: Title, widget: string, hint: "Short and clear, like a headline." }
+      - { name: summary, label: Summary, widget: text, hint: "One or two lines. Shown on cards and in Google." }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "DD MMM YYYY", format: "YYYY-MM-DD" }
+      - { name: company, label: Company or event, widget: string, required: false }
+      - { name: role, label: My role, widget: string, required: false }
+      - { name: result, label: What changed, widget: string, required: false, hint: "One real outcome, with a number if you have one." }
+      - { name: cover, label: Cover photo, widget: image, required: false }
+      - { name: coverAlt, label: Photo caption, widget: string, required: false, hint: "Where and when it was taken. Also helps blind readers." }
+      - { name: featured, label: Show on the homepage, widget: boolean, default: false }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: false }
+      - { name: body, label: Story, widget: markdown, hint: "Use B for bold and the link button for links. Add photos anywhere with the image button." }
+
+  # ---------------- BOOKS ----------------
+  - name: books
+    label: Books
+    label_singular: Book
+    description: Books worth recommending. Each book gets a "Read this if…" line.
+    folder: src/content/books
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} by {{author}}"
+    fields:
+      - { name: title, label: Book title, widget: string }
+      - { name: author, label: Author, widget: string }
+      - { name: readThisIf, label: "Read this if…", widget: text, hint: "Finish the sentence. Who should read it?" }
+      - { name: status, label: Status, widget: select, default: finished, options: [{ label: "Reading right now", value: reading }, { label: "Finished", value: finished }] }
+      - { name: date, label: Date added, widget: datetime, time_format: false, date_format: "DD MMM YYYY", format: "YYYY-MM-DD" }
+      - { name: cover, label: Cover image (optional), widget: image, required: false, hint: "Leave empty to show a clean coloured cover." }
+      - { name: color, label: Cover colour (if no image), widget: select, default: ink, options: [{ label: Black, value: ink }, { label: Red, value: red }, { label: Paper, value: paper }, { label: Grey, value: grey }] }
+      - { name: featured, label: Show on the homepage, widget: boolean, default: false }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: false }
+      - { name: body, label: My notes (optional), widget: markdown, required: false }
+
+  # ---------------- EXTRA SECTIONS (for later) ----------------
+  - name: posts
+    label: Extra sections
+    label_singular: Post
+    description: Posts for any new section. First add the section in Site settings → Extra sections, then write posts here with the same section slug.
+    folder: src/content/posts
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{section}})"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: section, label: Section slug, widget: string, hint: "Exactly the slug you set in Site settings, for example: travel" }
+      - { name: summary, label: Summary, widget: text }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "DD MMM YYYY", format: "YYYY-MM-DD" }
+      - { name: cover, label: Cover photo, widget: image, required: false }
+      - { name: coverAlt, label: Photo caption, widget: string, required: false }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: false }
+      - { name: body, label: Post, widget: markdown }
+
+  # ---------------- SITE SETTINGS ----------------
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Homepage, menu and contact
+        file: src/data/settings.json
+        fields:
+          - { name: name, label: Your name, widget: string }
+          - { name: monogram, label: Logo letters, widget: string, hint: "Two letters shown in the red square." }
+          - { name: role, label: Title, widget: string }
+          - { name: headline, label: Big headline, widget: text }
+          - { name: intro, label: Intro (2 lines), widget: text }
+          - { name: portrait, label: Portrait photo, widget: image }
+          - { name: portraitAlt, label: Portrait description, widget: string }
+          - name: now
+            label: 'Right now strip'
+            widget: object
+            fields:
+              - { name: building, label: Building, widget: string }
+              - { name: workingOn, label: Working on, widget: string }
+              - { name: reading, label: Reading, widget: string }
+          - name: workIntro
+            label: Work page heading
+            widget: object
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: booksIntro
+            label: Books page heading
+            widget: object
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: connect
+            label: "Let's connect form"
+            widget: object
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: formAccessKey, label: Web3Forms access key, widget: string, hint: "Free key from web3forms.com. Messages go to your email." }
+              - { name: thanks, label: Thank-you message, widget: string }
+          - { name: footerLine, label: Footer line, widget: string }
+          - name: extraSections
+            label: Extra sections (menu)
+            label_singular: Section
+            widget: list
+            required: false
+            hint: "Add a section here and it appears in the menu with its own page."
+            fields:
+              - { name: name, label: Menu name, widget: string, hint: "e.g. Travel" }
+              - { name: slug, label: Slug, widget: string, hint: "Lowercase, no spaces, e.g. travel. The page will be faijulhaque.com/travel/" }
+              - { name: title, label: Page heading, widget: string, required: false }
+              - { name: intro, label: Page intro, widget: text, required: false }

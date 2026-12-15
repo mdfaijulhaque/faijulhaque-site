@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Connect from '../../components/Connect.astro';
+import { getWork, formatDate, readingTime } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const work = await getWork();
+  return work.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: work[(i + 1) % work.length] } }));
+}
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary} image={d.cover}>
+  <article>
+    <header class="story-head">
+      <a href="/work/" class="back">← All work</a>
+      <div class="eyebrow"><span>{[d.company, formatDate(d.date)].filter(Boolean).join(' · ')}</span></div>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+      <dl>
+        {d.role && <div><dt>My role</dt><dd>{d.role}</dd></div>}
+        {d.result && <div><dt>What changed</dt><dd>{d.result}</dd></div>}
+        <div><dt>Reading time</dt><dd>{readingTime(entry.body)} min</dd></div>
+      </dl>
+    </header>
+    {d.cover && (
+      <figure class="wrap cover">
+        <div class="photo ratio-16x10"><img src={d.cover} alt={d.coverAlt ?? ''} /></div>
+        {d.coverAlt && <figcaption>{d.coverAlt}</figcaption>}
+      </figure>
+    )}
+    <div class="wrap"><div class="prose"><Content /></div></div>
+    {next && next.id !== entry.id && (
+      <nav class="next" aria-label="Next story">
+        <a href={`/work/${next.id}/`}>
+          <span class="next-k">Next story</span>
+          <span class="next-t">{next.data.title} <span class="arrow">→</span></span>
+        </a>
+      </nav>
+    )}
+  </article>
+  <Connect />
+</Base>
+
+<style>
+  .story-head { max-width: 784px; margin: 0 auto; padding: 64px 32px 40px; }
+  .back { display: inline-block; margin-bottom: 32px; font-size: 15px; color: var(--grey); text-decoration: none; }
+  .story-head h1 { font-size: clamp(34px, 4.6vw, 54px); }
+  .lead { margin-top: 20px; font-size: 20px; line-height: 1.6; color: var(--grey); }
+  dl { margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px 48px; }
+  dt { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+  dd { margin: 4px 0 0; font-size: 16px; }
+  .cover { margin: 0 auto 56px; }
+  figcaption { margin-top: 12px; font-size: 14px; color: var(--grey); }
+  .next { max-width: 784px; margin: 0 auto; padding: 72px 32px 96px; }
+  .next a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; }
+  .next-k { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+  .next-t { font-family: var(--serif); font-size: 24px; }
+  .arrow { color: var(--red); }
+</style>

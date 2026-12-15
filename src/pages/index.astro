@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import BookCover from '../components/BookCover.astro';
+import Connect from '../components/Connect.astro';
+import settings from '../data/settings.json';
+import { getWork, getBooks } from '../lib/content';
+
+const work = await getWork();
+const featuredWork = [...work.filter((w) => w.data.featured), ...work.filter((w) => !w.data.featured)].slice(0, 3);
+const books = await getBooks();
+const featuredBooks = [...books.filter((b) => b.data.featured), ...books.filter((b) => !b.data.featured)].slice(0, 4);
+const now = settings.now;
+---
+<Base>
+  <section class="wrap hero">
+    <div class="hero-text">
+      <div class="eyebrow"><span>{settings.role}</span></div>
+      <h1>{settings.headline}</h1>
+      <p class="hero-intro">{settings.intro}</p>
+      <div class="hero-actions">
+        <a href="/work/" class="btn btn-dark">See my work</a>
+        <a href="#connect" class="btn btn-line">Let's connect</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo ratio-4x5"><img src={settings.portrait} alt={settings.portraitAlt} fetchpriority="high" /></div>
+      <span class="hero-accent" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <section class="now" aria-label="Right now">
+    <div class="wrap now-grid">
+      <div><div class="now-k">Building</div><div class="now-v">{now.building}</div></div>
+      <div><div class="now-k">Working on</div><div class="now-v">{now.workingOn}</div></div>
+      <div><div class="now-k">Reading</div><div class="now-v">{now.reading}</div></div>
+    </div>
+  </section>
+
+  {featuredWork.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Recent work</h2>
+          <a href="/work/" class="more">All work →</a>
+        </div>
+        <div class="grid-3">
+          {featuredWork.map((w) => <WorkCard entry={w} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {featuredBooks.length > 0 && (
+    <section class="section soft">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Books worth your time</h2>
+          <a href="/books/" class="more">All books →</a>
+        </div>
+        <div class="grid-4">
+          {featuredBooks.map((b) => (
+            <a href={`/books/${b.id}/`} class="book-card reveal">
+              <BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} />
+              <p class="book-if"><strong>Read this if</strong> {b.data.readThisIf}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Connect />
+</Base>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; padding-top: 88px; padding-bottom: 88px; }
+  .hero-text { flex: 999 1 520px; min-width: 0; }
+  .hero h1 { font-size: clamp(38px, 5.2vw, 64px); line-height: 1.08; letter-spacing: -0.015em; }
+  .hero-intro { margin-top: 26px; max-width: 540px; font-size: 19px; line-height: 1.65; color: var(--grey); }
+  .hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-photo { flex: 1 1 300px; max-width: 420px; position: relative; }
+  .hero-accent { position: absolute; left: -12px; bottom: 32px; width: 24px; height: 96px; background: var(--red); }
+  @media (max-width: 640px) { .hero { padding-top: 48px; padding-bottom: 56px; gap: 40px; } }
+
+  .now { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .now-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 40px; padding-top: 30px; padding-bottom: 30px; }
+  .now-k { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+  .now-v { margin-top: 6px; font-family: var(--serif); font-size: 21px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 44px 32px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px 32px; }
+  .book-card { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 18px; }
+  .book-card:hover { color: var(--ink); }
+  .book-if { font-size: 15px; line-height: 1.55; color: var(--grey); }
+  .book-if strong { color: var(--ink); }
+  @media (max-width: 520px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; } }
+</style>

@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Connect from '../../components/Connect.astro';
+import settings from '../../data/settings.json';
+import { getPosts, formatDate, readingTime, extraSections } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const s of extraSections()) {
+    for (const entry of await getPosts(s.slug)) paths.push({ params: { section: s.slug, slug: entry.id }, props: { entry, s } });
+  }
+  return paths;
+}
+const { entry, s } = Astro.props as any;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary} image={d.cover}>
+  <article>
+    <header class="head">
+      <a href={`/${s.slug}/`} class="back">← {s.name}</a>
+      <div class="eyebrow"><span>{formatDate(d.date)} · {readingTime(entry.body)} min</span></div>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+    </header>
+    {d.cover && <figure class="wrap cover"><div class="photo ratio-16x10"><img src={d.cover} alt={d.coverAlt ?? ''} /></div></figure>}
+    <div class="wrap body"><div class="prose"><Content /></div></div>
+  </article>
+  <Connect />
+</Base>
+
+<style>
+  .head { max-width: 784px; margin: 0 auto; padding: 64px 32px 40px; }
+  .back { display: inline-block; margin-bottom: 32px; font-size: 15px; color: var(--grey); text-decoration: none; }
+  .head h1 { font-size: clamp(34px, 4.6vw, 54px); }
+  .lead { margin-top: 20px; font-size: 20px; color: var(--grey); }
+  .cover { margin: 0 auto 56px; }
+  .body { padding-bottom: 96px; }
+</style>

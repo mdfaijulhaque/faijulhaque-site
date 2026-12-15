@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Connect from '../../components/Connect.astro';
+import settings from '../../data/settings.json';
+import { getWork, formatDate } from '../../lib/content';
+const work = await getWork();
+---
+<Base title="Work" description={settings.workIntro.text}>
+  <section class="wrap head">
+    <div class="eyebrow"><span>Work</span></div>
+    <h1 class="page-title">{settings.workIntro.title}</h1>
+    <p class="page-lead">{settings.workIntro.text}</p>
+  </section>
+
+  <section class="wrap list">
+    {work.length === 0 && <p class="muted">The first story is on its way.</p>}
+    {work.map((w) => (
+      <article class="row reveal">
+        <a href={`/work/${w.id}/`} class="row-photo" tabindex="-1" aria-hidden="true">
+          <div class="photo ratio-16x10"><img src={w.data.cover ?? '/images/samples/workshop.svg'} alt="" loading="lazy" decoding="async" /></div>
+        </a>
+        <div class="row-text">
+          <span class="label">{[w.data.company, formatDate(w.data.date, 'year')].filter(Boolean).join(' · ')}</span>
+          <h2><a href={`/work/${w.id}/`}>{w.data.title}</a></h2>
+          <p class="muted">{w.data.summary}</p>
+          {(w.data.role || w.data.result) && (
+            <dl>
+              {w.data.role && <div><dt>My role</dt><dd>{w.data.role}</dd></div>}
+              {w.data.result && <div><dt>What changed</dt><dd>{w.data.result}</dd></div>}
+            </dl>
+          )}
+          <a href={`/work/${w.id}/`} class="more">Read the story →</a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <Connect />
+</Base>
+
+<style>
+  .head { padding-top: 88px; padding-bottom: 40px; }
+  .list { padding-bottom: 96px; }
+  .row { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; padding: 48px 0; border-top: 1px solid var(--line); }
+  .row-photo { flex: 1 1 380px; min-width: 0; display: block; }
+  .row-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .row-text h2 { font-size: clamp(26px, 3vw, 32px); line-height: 1.2; }
+  .row-text h2 a { text-decoration: none; }
+  .row-text p { font-size: 17px; }
+  dl { margin: 4px 0; display: flex; flex-wrap: wrap; gap: 12px 40px; }
+  dt { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+  dd { margin: 4px 0 0; font-size: 16px; }
+</style>

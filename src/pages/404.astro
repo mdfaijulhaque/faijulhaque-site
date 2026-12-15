@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <section class="wrap nf">
+    <div class="eyebrow"><span>404</span></div>
+    <h1 class="page-title">This page took a wrong turn.</h1>
+    <p class="page-lead">It may have moved, or it never existed. Let's get you back.</p>
+    <div class="acts"><a class="btn btn-dark" href="/">Go home</a><a class="btn btn-line" href="/work/">See my work</a></div>
+  </section>
+</Base>
+<style>
+  .nf { padding-top: 120px; padding-bottom: 140px; }
+  .acts { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
+</style>

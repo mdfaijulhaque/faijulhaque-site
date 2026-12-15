@@ -1,0 +1,30 @@
+{
+  "name": "Faijul Haque",
+  "monogram": "FH",
+  "role": "Founder & Entrepreneur",
+  "headline": "I build things, read a lot, and write down what I learn on the way.",
+  "intro": "I lead [Your Company]. This is my corner of the internet: the work I'm doing, the books that shaped it, and the lessons in between. No social media, just this.",
+  "portrait": "/images/samples/portrait.svg",
+  "portraitAlt": "Portrait of Faijul Haque",
+  "now": {
+    "building": "[Your Company]",
+    "workingOn": "[What you're working on this month]",
+    "reading": "[The book you're reading now]"
+  },
+  "workIntro": {
+    "title": "Things I've built, tried, broken and fixed.",
+    "text": "Some worked. Some didn't. Every one of them taught me something, and that's what I write down here."
+  },
+  "booksIntro": {
+    "title": "Books worth your time.",
+    "text": "Not a list of everything I've read. Just the ones I'd hand to a friend, each with a note on who it's for."
+  },
+  "connect": {
+    "title": "Let's connect.",
+    "text": "Got an idea, a question, or just want to say hi? Drop me a message. I read every single one.",
+    "formAccessKey": "YOUR-WEB3FORMS-ACCESS-KEY",
+    "thanks": "Thanks! Your message is on its way. I'll get back to you soon."
+  },
+  "footerLine": "Founder & Entrepreneur. Writing from Bangladesh.",
+  "extraSections": []
+}
