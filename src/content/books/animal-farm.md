@@ -1,8 +1,9 @@
 ---
 title: "Animal Farm"
 author: "George Orwell"
-order: 7
-color: paper
+cover: /images/books/animal-farm.jpg
+color: red
+order: 10
 status: finished
 featured: false
 ---

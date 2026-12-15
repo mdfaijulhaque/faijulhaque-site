@@ -1,8 +1,9 @@
 ---
 title: "Atmanirman (আত্মনির্মাণ)"
-author: "Quantum Foundation"
-order: 5
-color: ink
+author: "Mohajatak (মহাজাতক)"
+cover: /images/books/atmanirman.jpg
+color: paper
+order: 11
 status: finished
 featured: false
 ---

@@ -15,34 +15,42 @@ const finished = books.filter((b) => b.data.status === 'finished');
     <p class="page-lead">{settings.booksIntro.text}</p>
   </section>
 
-  {reading.map((b) => (
-    <section class="current">
-      <div class="wrap current-grid reveal">
-        <a href={`/books/${b.id}/`} class="current-cover"><BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} /></a>
-        <div class="current-text">
-          <span class="label">Reading right now</span>
-          <h2><a href={`/books/${b.id}/`}>{b.data.title}</a></h2>
-          {b.data.author && <p class="muted">by {b.data.author}</p>}
-          {b.data.readThisIf && <p class="if"><strong>Read this if</strong> {b.data.readThisIf}</p>}
-        </div>
-      </div>
-    </section>
-  ))}
-
   <section class="wrap shelf">
     {books.length === 0 && <p class="muted empty">My first book notes are on their way.</p>}
-    {finished.length > 0 && reading.length > 0 && <h2 class="shelf-title">On my shelf</h2>}
-    <div class="grid">
-      {finished.map((b) => (
+    {finished.length > 0 && (
+      <>
+        <div class="shelf-head"><h2 class="shelf-title">Books I recommend</h2><span class="muted">{finished.length} books</span></div>
+        <div class="grid">
+          {finished.map((b) => (
         <a href={`/books/${b.id}/`} class="book-card reveal">
           <BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} />
           <h3>{b.data.title}</h3>
           {b.data.author && <span class="muted by">{b.data.author}</span>}
           {b.data.readThisIf && <p class="if"><strong>Read this if</strong> {b.data.readThisIf}</p>}
         </a>
-      ))}
-    </div>
+          ))}
+        </div>
+      </>
+    )}
   </section>
+
+  {reading.length > 0 && (
+    <section class="current">
+      <div class="wrap shelf">
+        <div class="shelf-head"><h2 class="shelf-title">Reading right now</h2><span class="muted">{reading.length} {reading.length === 1 ? 'book' : 'books'}</span></div>
+        <div class="grid">
+          {reading.map((b) => (
+        <a href={`/books/${b.id}/`} class="book-card reveal">
+          <BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} />
+          <h3>{b.data.title}</h3>
+          {b.data.author && <span class="muted by">{b.data.author}</span>}
+          {b.data.readThisIf && <p class="if"><strong>Read this if</strong> {b.data.readThisIf}</p>}
+        </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <Connect />
 </Base>
@@ -50,6 +58,8 @@ const finished = books.filter((b) => b.data.status === 'finished');
 <style>
   .head { padding-top: 88px; padding-bottom: 56px; }
   .current { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .shelf-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 40px; }
+  .shelf-head .shelf-title { margin: 0; }
   .current-grid { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
   .current-cover { flex: 0 1 240px; min-width: 180px; display: block; }
   .current-text { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -59,8 +69,8 @@ const finished = books.filter((b) => b.data.status === 'finished');
   .if strong { color: var(--ink); }
   .current-text .if { font-size: 18px; max-width: 560px; }
   .shelf { padding-top: 80px; padding-bottom: 96px; }
-  .shelf-title { font-size: 32px; margin-bottom: 40px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 52px 32px; }
+  .shelf-title { font-size: 32px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 52px 32px; }
   .book-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
   .book-card:hover { color: var(--ink); }
   .book-card h3 { margin-top: 16px; font-size: 19px; }

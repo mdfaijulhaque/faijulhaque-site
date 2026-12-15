@@ -1,8 +1,9 @@
 ---
 title: "As a Man Thinketh"
 author: "James Allen"
-order: 8
-color: grey
+cover: /images/books/as-a-man-thinketh.jpg
+color: red
+order: 6
 status: finished
 featured: false
 ---

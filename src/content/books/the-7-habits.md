@@ -1,8 +1,9 @@
 ---
 title: "The 7 Habits of Highly Effective People"
 author: "Stephen R. Covey"
-order: 4
-color: grey
+cover: /images/books/the-7-habits.jpg
+color: paper
+order: 3
 status: finished
 featured: true
 ---

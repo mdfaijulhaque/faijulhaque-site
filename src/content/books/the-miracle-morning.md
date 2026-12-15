@@ -1,8 +1,9 @@
 ---
 title: "The Miracle Morning"
 author: "Hal Elrod"
-order: 1
+cover: /images/books/the-miracle-morning.jpg
 color: ink
+order: 5
 status: finished
 featured: false
 ---

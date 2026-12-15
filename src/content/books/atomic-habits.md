@@ -1,8 +1,8 @@
 ---
 title: "Atomic Habits"
 author: "James Clear"
-order: 3
-color: paper
+color: red
+order: 2
 status: finished
 featured: true
 ---
