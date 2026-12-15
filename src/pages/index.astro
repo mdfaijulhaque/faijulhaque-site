@@ -64,7 +64,7 @@ const now = settings.now;
           {featuredBooks.map((b) => (
             <a href={`/books/${b.id}/`} class="book-card reveal">
               <BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} />
-              <p class="book-if"><strong>Read this if</strong> {b.data.readThisIf}</p>
+              {b.data.readThisIf ? <p class="book-if"><strong>Read this if</strong> {b.data.readThisIf}</p> : <p class="book-if"><strong>{b.data.title}</strong>{b.data.author && <><br />{b.data.author}</>}</p>}
             </a>
           ))}
         </div>

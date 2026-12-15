@@ -22,8 +22,8 @@ const finished = books.filter((b) => b.data.status === 'finished');
         <div class="current-text">
           <span class="label">Reading right now</span>
           <h2><a href={`/books/${b.id}/`}>{b.data.title}</a></h2>
-          <p class="muted">by {b.data.author}</p>
-          <p class="if"><strong>Read this if</strong> {b.data.readThisIf}</p>
+          {b.data.author && <p class="muted">by {b.data.author}</p>}
+          {b.data.readThisIf && <p class="if"><strong>Read this if</strong> {b.data.readThisIf}</p>}
         </div>
       </div>
     </section>
@@ -31,14 +31,14 @@ const finished = books.filter((b) => b.data.status === 'finished');
 
   <section class="wrap shelf">
     {books.length === 0 && <p class="muted empty">My first book notes are on their way.</p>}
-    {finished.length > 0 && <h2 class="shelf-title">On my shelf</h2>}
+    {finished.length > 0 && reading.length > 0 && <h2 class="shelf-title">On my shelf</h2>}
     <div class="grid">
       {finished.map((b) => (
         <a href={`/books/${b.id}/`} class="book-card reveal">
           <BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} />
           <h3>{b.data.title}</h3>
-          <span class="muted by">{b.data.author}</span>
-          <p class="if"><strong>Read this if</strong> {b.data.readThisIf}</p>
+          {b.data.author && <span class="muted by">{b.data.author}</span>}
+          {b.data.readThisIf && <p class="if"><strong>Read this if</strong> {b.data.readThisIf}</p>}
         </a>
       ))}
     </div>

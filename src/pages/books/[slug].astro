@@ -13,15 +13,15 @@ const { Content } = await render(entry);
 const d = entry.data;
 const hasNotes = (entry.body ?? '').trim().length > 0;
 ---
-<Base title={d.title} description={`Read this if ${d.readThisIf}`}>
+<Base title={d.title} description={d.readThisIf ? `Read this if ${d.readThisIf}` : `${d.title}${d.author ? ' by ' + d.author : ''}`}>
   <section class="wrap book-head">
     <div class="cover"><BookCover title={d.title} author={d.author} cover={d.cover} color={d.color} /></div>
     <div class="info">
       <a href="/books/" class="back">← All books</a>
       <span class="label">{d.status === 'reading' ? 'Reading right now' : 'On my shelf'}</span>
       <h1>{d.title}</h1>
-      <p class="muted by">by {d.author}</p>
-      <p class="if"><strong>Read this if</strong> {d.readThisIf}</p>
+      {d.author && <p class="muted by">by {d.author}</p>}
+      {d.readThisIf && <p class="if"><strong>Read this if</strong> {d.readThisIf}</p>}
     </div>
   </section>
   {hasNotes && <div class="wrap notes"><div class="prose"><Content /></div></div>}

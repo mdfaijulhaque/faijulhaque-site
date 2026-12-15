@@ -10,7 +10,9 @@ export async function getWork() {
 }
 
 export async function getBooks() {
-  return (await getCollection('books', live)).sort(byDate);
+  return (await getCollection('books', live)).sort(
+    (a, b) => a.data.order - b.data.order || (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0),
+  );
 }
 
 export async function getPosts(section?: string) {

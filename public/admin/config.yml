@@ -57,10 +57,11 @@ collections:
     summary: "{{title}} by {{author}}"
     fields:
       - { name: title, label: Book title, widget: string }
-      - { name: author, label: Author, widget: string }
-      - { name: readThisIf, label: "Read this if…", widget: text, hint: "Finish the sentence. Who should read it?" }
+      - { name: author, label: Author, widget: string, required: false }
+      - { name: readThisIf, label: "Read this if… (optional)", widget: text, required: false, hint: "Finish the sentence. Who should read it?" }
       - { name: status, label: Status, widget: select, default: finished, options: [{ label: "Reading right now", value: reading }, { label: "Finished", value: finished }] }
-      - { name: date, label: Date added, widget: datetime, time_format: false, date_format: "DD MMM YYYY", format: "YYYY-MM-DD" }
+      - { name: date, label: Date added (optional), widget: datetime, time_format: false, date_format: "DD MMM YYYY", format: "YYYY-MM-DD", required: false }
+      - { name: order, label: Position on the shelf, widget: number, value_type: int, default: 100, hint: "Smaller numbers appear first." }
       - { name: cover, label: Cover image (optional), widget: image, required: false, hint: "Leave empty to show a clean coloured cover." }
       - { name: color, label: Cover colour (if no image), widget: select, default: ink, options: [{ label: Black, value: ink }, { label: Red, value: red }, { label: Paper, value: paper }, { label: Grey, value: grey }] }
       - { name: featured, label: Show on the homepage, widget: boolean, default: false }

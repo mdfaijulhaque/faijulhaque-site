@@ -1,5 +1,5 @@
 ---
-interface Props { title: string; author: string; cover?: string; color?: string; }
+interface Props { title: string; author?: string; cover?: string; color?: string; }
 const { title, author, cover, color = 'ink' } = Astro.props;
 ---
 <div class:list={['book', `book-${color}`]}>
@@ -7,7 +7,7 @@ const { title, author, cover, color = 'ink' } = Astro.props;
     ? <img src={cover} alt={`Cover of ${title}`} loading="lazy" decoding="async" />
     : <>
         <span class="book-title">{title}</span>
-        <span class="book-foot"><span class="book-bar"></span><span class="book-author">{author}</span></span>
+        <span class="book-foot"><span class="book-bar"></span>{author && <span class="book-author">{author}</span>}</span>
       </>}
 </div>
 
