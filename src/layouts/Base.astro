@@ -66,11 +66,10 @@ const intro = settings.intro_screen;
     <nav class="wrap nav" aria-label="Main">
       <a href="/" class="logo" aria-label={`${settings.name}, home`}>
         <span class="logo-mark">{settings.monogram}</span>
-        <span class="logo-name">{settings.name}</span>
       </a>
       <div class="nav-links">
         {nav.map((n) => <a href={n.href} class:list={['nav-link', { active: isActive(n.href) }]} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
-        <a href="/#connect" class="btn btn-red nav-cta">Let's connect</a>
+        <a href="/#connect" class="nav-cta">Let's connect</a>
       </div>
     </nav>
   </header>
@@ -131,22 +130,23 @@ const intro = settings.intro_screen;
 
   /* Header */
   .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
-  .nav { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+  .nav { display: flex; flex-wrap: nowrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
   .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
   .logo:hover { color: var(--ink); }
   .logo-mark { width: 40px; height: 40px; display: grid; place-items: center; background: var(--red); color: #fff; font-family: var(--serif); font-weight: 600; font-size: 17px; letter-spacing: .02em; border-radius: 3px; transition: transform .3s var(--ease); }
   .logo:hover .logo-mark { transform: rotate(-6deg); }
   .logo-name { font-family: var(--serif); font-weight: 600; font-size: 21px; }
   .logo-light, .logo-light:hover { color: #fff; }
-  .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .nav-links { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; }
+  .nav-cta { margin-left: 20px; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid #cfcfcb; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; white-space: nowrap; transition: border-color .2s, color .2s, background .2s; }
+  .nav-cta:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+  @media (max-width: 480px) { .nav-link { padding: 10px 8px; font-size: 14px; } .nav-link::after { left: 8px; right: 8px; } .nav-cta { margin-left: 12px; padding: 0 12px; min-height: 36px; font-size: 13px; } }
+  @media (max-width: 380px) { .nav.wrap { padding-left: 14px; padding-right: 14px; } .nav { gap: 8px; } .nav-links { gap: 0; } .nav-link { padding: 10px 6px; font-size: 14px; } .nav-link::after { left: 6px; right: 6px; } .nav-cta { margin-left: 6px; padding: 0 10px; font-size: 13px; } .logo-mark { width: 32px; height: 32px; font-size: 14px; } }
   .nav-link { position: relative; padding: 12px 12px; font-size: 15px; font-weight: 500; text-decoration: none; color: var(--ink); }
   .nav-link::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
   .nav-link:hover { color: var(--ink); }
   .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
   .nav-link.active { font-weight: 600; }
-  .nav-cta { margin-left: 8px; min-height: 44px; padding: 0 20px; font-size: 15px; }
-  @media (max-width: 560px) { .logo-name { font-size: 18px; } .nav-cta { margin-left: 0; } }
-  @media (max-width: 400px) { .nav { gap: 8px 10px; } .logo-mark { width: 34px; height: 34px; font-size: 15px; } .logo-name { font-size: 17px; } .nav-link { padding: 10px 8px; font-size: 14px; } .nav-link::after { left: 8px; right: 8px; } .nav-cta { min-height: 40px; padding: 0 14px; font-size: 14px; } }
 
   /* Footer */
   .site-footer { background: var(--ink); color: #fff; margin-top: 0; }
