@@ -4,5 +4,5 @@ author: "Spencer Johnson"
 cover: /images/books/who-moved-my-cheese.jpg
 color: grey
 order: 8
-status: reading
+status: finished
 ---

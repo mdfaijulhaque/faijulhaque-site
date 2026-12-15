@@ -4,5 +4,5 @@ author: "Paulo Coelho"
 cover: /images/books/the-alchemist.jpg
 color: ink
 order: 1
-status: reading
+status: finished
 ---

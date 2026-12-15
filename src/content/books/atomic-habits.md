@@ -3,5 +3,5 @@ title: "Atomic Habits"
 author: "James Clear"
 color: red
 order: 2
-status: reading
+status: finished
 ---

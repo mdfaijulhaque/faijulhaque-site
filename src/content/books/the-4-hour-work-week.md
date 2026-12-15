@@ -4,5 +4,5 @@ author: "Timothy Ferriss"
 cover: /images/books/the-4-hour-work-week.jpg
 color: ink
 order: 9
-status: reading
+status: finished
 ---

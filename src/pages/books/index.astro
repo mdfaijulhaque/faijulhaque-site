@@ -20,26 +20,10 @@ const picks = books.filter((b) => b.data.topPick);
   <TopPicks books={picks} />
 
   {books.length === 0 && <section class="wrap shelf"><p class="muted empty">My first books are on their way.</p></section>}
-  {reading.length > 0 && (
+  {finished.length > 0 && (
     <section class="plain">
       <div class="wrap shelf">
-        <div class="shelf-head"><h2 class="shelf-title">Books I'm reading</h2><span class="muted">{reading.length} {reading.length === 1 ? 'book' : 'books'}</span></div>
-        <div class="grid">
-          {reading.map((b) => (
-        <a href={`/books/${b.id}/`} class="book-card reveal">
-          <BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} />
-          <h3>{b.data.title}</h3>
-          {b.data.author && <span class="muted by">{b.data.author}</span>}
-        </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-  {finished.length > 0 && (
-    <section class="current">
-      <div class="wrap shelf">
-        <div class="shelf-head"><h2 class="shelf-title">Finished</h2><span class="muted">{finished.length} {finished.length === 1 ? 'book' : 'books'}</span></div>
+        <div class="shelf-head"><h2 class="shelf-title">Books I've read</h2><span class="muted">{finished.length} {finished.length === 1 ? 'book' : 'books'}</span></div>
         <div class="grid">
           {finished.map((b) => (
         <a href={`/books/${b.id}/`} class="book-card reveal">
@@ -53,6 +37,22 @@ const picks = books.filter((b) => b.data.topPick);
     </section>
   )}
 
+  {reading.length > 0 && (
+    <section class="current">
+      <div class="wrap shelf">
+        <div class="shelf-head"><h2 class="shelf-title">Reading right now</h2><span class="muted">{reading.length} {reading.length === 1 ? 'book' : 'books'}</span></div>
+        <div class="grid">
+          {reading.map((b) => (
+        <a href={`/books/${b.id}/`} class="book-card reveal">
+          <BookCover title={b.data.title} author={b.data.author} cover={b.data.cover} color={b.data.color} />
+          <h3>{b.data.title}</h3>
+          {b.data.author && <span class="muted by">{b.data.author}</span>}
+        </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
   <Connect />
 </Base>
 

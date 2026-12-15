@@ -60,7 +60,7 @@ collections:
       - { name: author, label: Author, widget: string, required: false }
       - { name: readThisIf, label: "Read this if… (optional)", widget: text, required: false, hint: "Finish the sentence. Who should read it?" }
       - { name: topPick, label: "Top pick (shows in the slider at the top)", widget: boolean, default: false }
-      - { name: status, label: Status, widget: select, default: reading, options: [{ label: "Reading", value: reading }, { label: "Finished", value: finished }] }
+      - { name: status, label: Status, widget: select, default: reading, options: [{ label: "Reading right now", value: reading }, { label: "I have read it", value: finished }] }
       - { name: date, label: Date added (optional), widget: datetime, time_format: false, date_format: "DD MMM YYYY", format: "YYYY-MM-DD", required: false }
       - { name: order, label: Position on the shelf, widget: number, value_type: int, default: 100, hint: "Smaller numbers appear first." }
       - { name: cover, label: Cover image (optional), widget: image, required: false, hint: "Leave empty to show a clean coloured cover." }

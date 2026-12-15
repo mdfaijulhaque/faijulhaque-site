@@ -4,5 +4,5 @@ author: "Stephen R. Covey"
 cover: /images/books/the-7-habits.jpg
 color: paper
 order: 3
-status: reading
+status: finished
 ---
