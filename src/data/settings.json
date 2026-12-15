@@ -26,9 +26,9 @@
   },
   "connect": {
     "title": "Let's connect.",
-    "text": "Got an idea, a question, or just want to say hi? Drop me a message. I read every single one.",
+    "text": "Have a question about Uddesho Abroad, or an idea we could work on together? Send a message. I read messages when I can, so a reply may take some time.",
     "formAccessKey": "YOUR-WEB3FORMS-ACCESS-KEY",
-    "thanks": "Thanks! Your message is on its way. I'll get back to you soon."
+    "thanks": "Thanks, your message has been sent."
   },
   "footerLine": "Building Uddesho Abroad.",
   "extraSections": []
