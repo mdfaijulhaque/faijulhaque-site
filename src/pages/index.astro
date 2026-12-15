@@ -16,7 +16,7 @@ const now = settings.now;
 <Base>
   <section class="wrap hero">
     <div class="hero-text">
-      <div class="eyebrow"><span>{settings.role}</span></div>
+      {settings.role && <div class="eyebrow"><span>{settings.role}</span></div>}
       <h1>{settings.headline}</h1>
       <p class="hero-intro">{settings.intro}</p>
       <div class="hero-actions">

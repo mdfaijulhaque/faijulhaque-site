@@ -9,7 +9,7 @@ coverAlt: "The Uddesho Abroad logo"
 featured: true
 ---
 
-I'm a student myself. When I started looking at universities and scholarships abroad, I found the information scattered, confusing and hard to trust. Many students around me felt the same, and some gave up before they even started.
+When students in Bangladesh look for universities and scholarships abroad, the information is often scattered, confusing and hard to trust. Many give up before they even start.
 
 So I started building **[Uddesho Abroad](https://uddesho.com)**.
 
@@ -23,7 +23,7 @@ Uddesho Abroad is a platform for Bangladeshi students who want to study abroad. 
 
 ## Where it is now
 
-It's still early, and I'm learning as I build it. I work on it alongside my studies, one step at a time.
+It's still early, and I'm building it one step at a time.
 
 ## Why I'm doing it
 

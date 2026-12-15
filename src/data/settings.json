@@ -1,9 +1,9 @@
 {
   "name": "Faijul Haque",
   "monogram": "FH",
-  "role": "HSC 2025 student",
-  "headline": "I'm a student building Uddesho Abroad.",
-  "intro": "I'm Md. Faijul Haque, an HSC 2025 student from Bangladesh. Alongside my studies, I'm building Uddesho Abroad to help Bangladeshi students find scholarships and apply to universities abroad. Here I share that work and the books I read.",
+  "role": "",
+  "headline": "I'm building Uddesho Abroad.",
+  "intro": "A platform to help Bangladeshi students find scholarships and apply to universities abroad. Here I share that work and the books I read.",
   "portrait": "",
   "portraitAlt": "",
   "intro_screen": {
@@ -30,6 +30,6 @@
     "formAccessKey": "YOUR-WEB3FORMS-ACCESS-KEY",
     "thanks": "Thanks! Your message is on its way. I'll get back to you soon."
   },
-  "footerLine": "HSC 2025 student. Building Uddesho Abroad.",
+  "footerLine": "Building Uddesho Abroad.",
   "extraSections": []
 }
